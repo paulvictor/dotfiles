@@ -20,10 +20,6 @@
           {
             imports = [ inputs.nixos-hardware.nixosModules.microsoft-surface-pro-9 ];
 
-            nix.extraOptions = ''
-              !include /etc/nix/build-capacity.conf
-            '';
-
             services.kanata.keyboards.builtin.devices = [ "/dev/input/by-path/platform-MSHW0343:00-event-kbd" ];
 
             powerManagement.enable = true;
