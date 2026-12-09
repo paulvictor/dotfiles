@@ -15,7 +15,12 @@
     environment.systemPackages = with pkgs; [via vial];
     services.udev.packages = with pkgs; [
       via
-      vial
+      # (runCommand "vial-udev-rules-upstream" { }
+#         ''
+#           install -Dm444 ${vial}/lib/udev/rules.d/59-vial.rules \
+#           $out/lib/udev/rules.d/58-vial-upstream.rules
+#         '')
+      # not `vial`: its 59-vial.rules has the same filename as entropy's and shadows it
       qmk-udev-rules
       qmk qmk_hid
     ];

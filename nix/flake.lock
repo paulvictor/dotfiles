@@ -235,16 +235,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1792070847,
-        "narHash": "sha256-xYJgV56702zofNONfw5C6T3+35etQPchFnMjJ5U7v10=",
+        "lastModified": 1795867290,
+        "narHash": "sha256-RnmEs0UIGjcr0YX58LIP4IOmzU5b7iIj307dkJPU2nI=",
         "owner": "ergohaven",
         "repo": "entropy",
-        "rev": "ad64fa8bee323490e713ecbed042df3ebaa5d6a7",
+        "rev": "a6ce9964c63f4f78dbc2f7c3fd413afd7989221d",
         "type": "github"
       },
       "original": {
         "owner": "ergohaven",
-        "ref": "v0.5.0",
+        "ref": "v0.7",
         "repo": "entropy",
         "type": "github"
       }
