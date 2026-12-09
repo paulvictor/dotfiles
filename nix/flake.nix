@@ -89,7 +89,7 @@
     };
 
     entropy = {
-      url = "github:ergohaven/entropy/v0.5.0";
+      url = "github:ergohaven/entropy/v0.7";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.home-manager.follows = "homeManager";
     };
