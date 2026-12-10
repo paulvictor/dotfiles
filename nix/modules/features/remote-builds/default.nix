@@ -43,7 +43,7 @@
         shell = pkgs.bash;
         hashedPassword = "!";
         openssh.authorizedKeys.keys = [
-          "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIM1EJE3rRE8HVOHGSreCV5WAOTBMErTiCJTAChsUAS4f"
+          (builtins.readFile ../../../secrets/builder-key.pub)
         ];
       };
       users.groups.builder = { };
