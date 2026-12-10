@@ -15,6 +15,8 @@
       modules = [
         ./_anarki-hardware.nix
         ({ pkgs, ... }: {
+          custom.remoteBuilder.hostName = "anarki.mesh.internal"; # its NetBird name
+
           powerManagement.enable = true;
 
           boot.loader.systemd-boot.enable = true;

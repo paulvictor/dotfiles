@@ -13,7 +13,7 @@
     stateVersion = "25.11";
 
     nixos = {
-      features = with config.features.nixos; [ keyboard-hacking arduino ];
+      features = with config.features.nixos; [ keyboard-hacking arduino remote-buildee ];
       modules = [
         ./_slash-hardware.nix
         ({ lib, pkgs, ... }:
