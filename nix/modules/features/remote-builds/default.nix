@@ -12,24 +12,31 @@
         '';
       };
       buildMachine = lib.mkOption {
-        type = lib.types.submodule { freeformType = lib.types.attrsOf lib.types.anything; };
+        default = { };
         description = ''
           This machine's entry in `nix.buildMachines` of the hosts that use it, without `hostName` (set from the
           option above) and `sshKey` (a secret of the host that connects). Single values can be overridden.
         '';
+        type = lib.types.submodule {
+          options = {
+            systems = lib.mkOption {
+              type = lib.types.listOf lib.types.str;
+              default = [ "x86_64-linux" "aarch64-linux" ];
+            };
+            maxJobs = lib.mkOption { type = lib.types.int; default = 32; };
+            speedFactor = lib.mkOption { type = lib.types.int; default = 8; };
+            supportedFeatures = lib.mkOption {
+              type = lib.types.listOf lib.types.str;
+              default = [ "nixos-test" "benchmark" "big-parallel" "kvm" ];
+            };
+            sshUser = lib.mkOption { type = lib.types.str; default = "builder"; };
+            protocol = lib.mkOption { type = lib.types.str; default = "ssh-ng"; };
+          };
+        };
       };
     };
 
     config = {
-      custom.remoteBuilder.buildMachine = {
-        systems = lib.mkDefault [ "x86_64-linux" "aarch64-linux" ];
-        maxJobs = lib.mkDefault 32;
-        speedFactor = lib.mkDefault 8;
-        supportedFeatures = lib.mkDefault [ "nixos-test" "benchmark" "big-parallel" "kvm" ];
-        sshUser = lib.mkDefault "builder";
-        protocol = lib.mkDefault "ssh-ng";
-      };
-
       users.users.builder = {
         isSystemUser = true;
         group = "builder";
@@ -49,11 +56,10 @@
 
   flake.modules.nixos.remote-buildee = { config, lib, ... }:
     let
-      # Every other host that imports remote-builder
-      builders = lib.pipe self.nixosConfigurations [
-        (lib.filterAttrs (_: builder: builder.config.networking.hostName != config.networking.hostName))
-        (lib.filterAttrs (_: builder: lib.hasAttrByPath [ "custom" "remoteBuilder" ] builder.config))
-      ];
+      # Every host that imports remote-builder
+      builders = lib.filterAttrs
+        (_: builder: lib.hasAttrByPath [ "custom" "remoteBuilder" ] builder.config)
+        self.nixosConfigurations;
     in
     {
       sops.secrets."builder-key" = {
