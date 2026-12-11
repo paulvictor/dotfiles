@@ -26,7 +26,9 @@ in
         email = existing "email";
         role = "user";
         is_blocked = false;
-        auto_groups = [ (config.resource.netbird_group."${person.name}-workstations" "id") ];
+        auto_groups = [
+          (config.resource.netbird_group."${person.name}-workstations" "id")
+        ] ++ map (group: config.resource.netbird_group.${group} "id") person.groups;
       })
     joined);
 }

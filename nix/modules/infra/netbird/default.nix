@@ -53,6 +53,7 @@
           }
           ./_groups.nix
           ./_policies.nix
+          ./_cache.nix
           ./_users.nix
         ];
       };
