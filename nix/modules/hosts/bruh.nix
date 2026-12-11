@@ -11,15 +11,17 @@
     nixos = {
       # Enable once its host key is a sops recipient and the cache keys exist (secrets/cache-key.pub, ...)
       features = with config.features.nixos; [
+        networking
         # netbird-client
         # nix-cache
       ];
       modules = [
         ./_bruh-hardware.nix
-        {
+        ({ pkgs, ... }: {
+          boot.kernelPackages = pkgs.linuxPackages_6_18;
           boot.loader.systemd-boot.enable = true;
           boot.loader.efi.canTouchEfiVariables = true;
-        }
+        })
       ];
     };
 
