@@ -41,7 +41,7 @@
         isSystemUser = true;
         group = "builder";
         shell = pkgs.bash;
-        hashedPassword = "!";
+        hashedPassword = "*"; # no password, but not "locked" ("!"): sshd without PAM refuses locked accounts even for keys
         openssh.authorizedKeys.keys = [
           (builtins.readFile ../../../secrets/builder-key.pub)
         ];

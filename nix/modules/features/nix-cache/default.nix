@@ -26,7 +26,7 @@ in
       isSystemUser = true;
       group = "nixcache";
       shell = pkgs.bash;
-      hashedPassword = "!";
+      hashedPassword = "*"; # no password, but not "locked" ("!"): sshd without PAM refuses locked accounts even for keys
       openssh.authorizedKeys.keys = [
         "command=\"${config.nix.package}/bin/nix-daemon --stdio\",restrict ${builtins.readFile ../../../secrets/cache-key.pub}"
       ];
